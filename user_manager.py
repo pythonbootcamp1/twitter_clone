@@ -34,6 +34,10 @@ class UserManager:
         if username in users_df['username'].values:
             return False, "이미 존재하는 사용자명입니다."
 
+        # 비밀번호 길이 체크
+        if len(password) < 4:
+            return False, "비밀번호는 4글자 이상이어야 합니다."
+
         # 새 사용자 ID 생성
         user_count = len(users_df)
         new_user_id = f"user_{user_count + 1:03d}"  # user_001, user_002...
